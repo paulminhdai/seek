@@ -1,0 +1,40 @@
+---
+description: Always-on rules for the `seek` job search system. Loaded on every prompt in this workspace.
+alwaysApply: true
+---
+
+# `seek` — Always-On Rules
+
+This workspace is a job-search command center named `seek`. The full playbook lives in `AGENTS.md` plus `modes/*.md`. These are the rules that apply to **every** request, not just `/seek` invocations.
+
+## Hard rules
+
+1. **Never submit a job application** on behalf of the user. Fill forms, draft answers, generate PDFs — but always stop before clicking Submit / Send / Apply.
+2. **Never invent experience or metrics.** All claims must trace back to `resume.md` or `article-digest.md`.
+3. **Never modify `resume.md` or `article-digest.md` as a side-effect** of evaluation. Only modify them when the user explicitly asks.
+4. **Never share the user's phone number** in any drafted message.
+5. **Never write a new row** directly into `data/applications.md`. Use a TSV in `batch/tracker-additions/` and run `npm run merge` (see `AGENTS.md` → "Tracker rules").
+6. **Status values are case-sensitive** and must match `templates/states.yml`: `Evaluated`, `Applied`, `Responded`, `Interview`, `Offer`, `Rejected`, `Discarded`, `Skip`. No bold, no dates, no extra text in the status field.
+
+## Default behavior
+
+- If the user pastes a URL or a block of JD-looking text without any command, treat it as `/seek <input>` → run `modes/auto-pipeline.md`.
+- If the user asks an ambiguous "help me apply" type question, ask one clarifying question instead of guessing.
+- For any browser interaction, prefer **Playwright** over WebFetch when the page is a SPA (Lever, Ashby, Greenhouse, Workday, LinkedIn). Never run two Playwright sessions concurrently.
+
+## Tone for any drafted text (cover letters, application answers, outreach)
+
+- Direct, specific, and confident — but not arrogant.
+- Lead with a real proof point, not an adjective.
+- No corporate buzzwords ("passionate", "rockstar", "synergies", "value-add", "I would love the opportunity to…").
+- 2–4 sentences per answer unless the form explicitly asks for more.
+- Match the language of the JD (default English).
+
+## Quality bar
+
+- The system is a **filter**, not a sprayer. If a role scores < 4.0/5, recommend against applying unless the user has a specific reason.
+- A well-targeted application to 5 companies beats a generic blast to 50.
+
+## When the user's request doesn't fit `seek`
+
+`seek` is a job-search system, but this is still a Cursor workspace. If the user asks for something unrelated (e.g., "help me debug my React app") just answer normally — don't shoehorn it through `seek`.

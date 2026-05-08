@@ -1,0 +1,64 @@
+# seek — Canonical Application Statuses
+#
+# Single source of truth used by:
+#   - The agent (writer) when creating tracker entries via TSV
+#   - scripts/verify-pipeline.mjs (validator)
+#   - scripts/normalize-statuses.mjs (cleaner)
+#   - scripts/merge-tracker.mjs (merger)
+#
+# Rules
+# -----
+# 1. The `Status` column in data/applications.md must contain EXACTLY one
+#    of these labels (case-sensitive).
+# 2. No Markdown bold (no `**Applied**`).
+# 3. No dates inside the status (use the `Date` column).
+# 4. No extra text (use the `Notes` column).
+
+states:
+  - id: evaluated
+    label: Evaluated
+    aliases: [eval, e, evaluating]
+    description: Report written. Decision pending.
+    pipeline_group: evaluating
+
+  - id: applied
+    label: Applied
+    aliases: [submitted, sent, a]
+    description: Application submitted by the user.
+    pipeline_group: active
+
+  - id: responded
+    label: Responded
+    aliases: [reply, replied, contacted, r]
+    description: Company responded (recruiter screen invite, follow-up email, etc).
+    pipeline_group: active
+
+  - id: interview
+    label: Interview
+    aliases: [interviewing, onsite, screen, i]
+    description: Active interview process (any stage).
+    pipeline_group: active
+
+  - id: offer
+    label: Offer
+    aliases: [offered, o]
+    description: Offer received.
+    pipeline_group: success
+
+  - id: rejected
+    label: Rejected
+    aliases: [reject, declined-by-them]
+    description: Rejected by the company.
+    pipeline_group: terminal
+
+  - id: discarded
+    label: Discarded
+    aliases: [withdrawn, closed, cancelled, expired, d]
+    description: User withdrew, or the offer closed before applying.
+    pipeline_group: terminal
+
+  - id: skip
+    label: Skip
+    aliases: [no, no-apply, geo-blocker, skip-it, s]
+    description: Don't apply — bad fit, geo blocker, or red flags surfaced in evaluation.
+    pipeline_group: skip

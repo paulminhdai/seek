@@ -1,0 +1,107 @@
+# seek — Profile (template)
+# -----------------------------------------------------------------------------
+# Copy this file to config/profile.yml and fill in your details.
+# This is the SINGLE source of truth for your personal data across all modes.
+#
+# Anything quoted in `[brackets]` should be edited.
+
+candidate:
+  full_name: "[Jane Smith]"
+  email: "[jane@example.com]"
+  # Phone is intentionally optional — `seek` never includes it in drafted messages.
+  phone: ""
+  location: "[City, Country]"
+  linkedin: "[linkedin.com/in/jane-smith]"   # no https:// prefix; the system adds it
+  portfolio_url: "[https://janesmith.dev]"
+  github: "[github.com/janesmith]"           # optional
+  twitter: ""                                  # optional
+
+# What you're optimizing for. The agent uses this to score every offer's
+# "North Star alignment" dimension (25% of the total weight).
+target_roles:
+  primary:
+    - "[Senior Backend Engineer]"
+    - "[Staff Platform Engineer]"
+  archetypes:
+    # Map each target role to one of the archetypes in modes/_shared.md.
+    # `fit` = "primary" | "secondary" | "adjacent"
+    - name: "Backend / API Engineer"
+      level: "Senior / Staff"
+      fit: "primary"
+    - name: "Platform Engineer"
+      level: "Senior / Staff"
+      fit: "primary"
+    - name: "Distributed Systems Engineer"
+      level: "Senior"
+      fit: "secondary"
+    - name: "Site Reliability Engineer"
+      level: "Senior"
+      fit: "adjacent"
+
+# Your story. Used in PDF Summary, STAR stories, outreach, application answers.
+narrative:
+  # One-line headline. Becomes the first impression in the PDF.
+  headline: "[Backend engineer with proven scale and impact]"
+
+  # Where you're coming from + where you're going.
+  exit_story: "[Just shipped a $1M cost-savings project at Walmart serving 100K+ suppliers. Now looking for a smaller team where I have more leverage on the next thing I build.]"
+
+  # 3-5 things you do better than most candidates with similar titles.
+  superpowers:
+    - "[End-to-end ownership: from API design to production observability]"
+    - "[Deep observability instinct (Prometheus/Grafana/OTel)]"
+    - "[Clear written communication — RFCs, postmortems, design docs]"
+
+  # Public proof points. URLs the agent can reference in cover letters and outreach.
+  proof_points:
+    - name: "[Supplier notification system at Walmart]"
+      url: ""
+      hero_metric: "[$1M annual savings, 75% reduction in manual inquiries]"
+    - name: "[Open source side project]"
+      url: "[https://github.com/janesmith/example]"
+      hero_metric: "[1.2K stars, used by 20+ teams]"
+
+  # Optional: a live demo / dashboard / portfolio you can share for high-fit roles.
+  # When present, the agent will offer access in cover letters for relevant openings.
+  # dashboard:
+  #   url: "https://janesmith.dev/demo"
+  #   password: "demo-2026"
+  #   when_to_share: "Backend, Platform, observability roles"
+
+# What you'll accept and what you won't.
+compensation:
+  target_range: "[$180K - $230K total]"
+  currency: "USD"
+  minimum: "[$150K]"
+  notes: "[Open to higher equity in exchange for slightly lower base.]"
+
+location:
+  country: "[United States]"
+  city: "[Bentonville, AR]"
+  timezone: "[CST (UTC-6)]"
+  visa_status: "[US citizen — no sponsorship needed]"
+  flexibility: "[Remote preferred. Open to hybrid in BNA. Open to traveling 1 week/month for the right team.]"
+  on_site_blockers: "[No relocation outside the US in the next 12 months.]"
+
+# Hard preferences. The agent will respect these and discourage applications
+# to anything that violates them.
+preferences:
+  industries_to_avoid:
+    - "[Defense contractors]"
+    - "[Gambling / sports betting]"
+  company_stages_to_avoid:
+    - "[Pre-seed]"   # too early
+    - "[Late-stage IPO churning towards exit]"
+  team_sizes_to_avoid:
+    - "[Solo engineering team — no growth path]"
+  red_flags:
+    - "[Glassdoor < 3.0]"
+    - "[Recent (last 90 days) RIF]"
+    - "[Founders without operating experience]"
+
+# Language / locale settings for generated content.
+language:
+  default: "en"           # en | es | de | fr | pt
+  resume_language: "en"
+  cover_letter_language: "en"
+  outreach_language: "en"

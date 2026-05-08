@@ -1,0 +1,166 @@
+# Portal Scanner Configuration (template)
+# -----------------------------------------------------------------------------
+# Used by /seek scan to discover new offers automatically.
+#
+# Strategy (3 levels, additive):
+#   1. Playwright → careers_url of each tracked company (real-time, most reliable)
+#   2. Greenhouse JSON API → structured data (fast, Greenhouse-only)
+#   3. WebSearch with site: filters (broad, may be stale)
+#
+# How to customize
+#   1) Copy this file to portals.yml at the project root.
+#   2) Edit `title_filter.positive` and `title_filter.negative` for YOUR roles.
+#   3) Add or remove companies in `tracked_companies`.
+#   4) Disable noisy queries with `enabled: false`.
+#
+# IMPORTANT: every tracked company MUST have a `careers_url`.
+
+# -- Title filter --
+# Title passes if at least one positive keyword matches AND no negative
+# keyword matches (case-insensitive).
+title_filter:
+  positive:
+    # ===== EDIT THESE for your target roles =====
+    # Examples below are for backend / platform / SRE / AI engineering roles.
+    - "Backend"
+    - "API Engineer"
+    - "Platform Engineer"
+    - "Distributed Systems"
+    - "Site Reliability"
+    - "SRE"
+    - "DevOps"
+    - "Infrastructure"
+    - "Cloud Engineer"
+    - "Solutions Architect"
+    - "Solutions Engineer"
+    - "Forward Deployed"
+    - "Full Stack"
+    - "Software Engineer"
+    - "AI Engineer"
+    - "ML Engineer"
+    - "LLM Engineer"
+    - "Agent Engineer"
+    - "GenAI"
+  negative:
+    # Roles you want to EXCLUDE
+    - "Junior"
+    - "Intern"
+    - "Internship"
+    - "Apprentice"
+    - "Sales"
+    - "Marketing"
+    - "Recruiter"
+    - "Manager (non-tech)"
+    - "Mainframe"
+    - "COBOL"
+    - "FPGA"
+    - "ASIC"
+    - "Embedded Firmware"
+    - "Blockchain"
+    - "Web3"
+    - "Crypto"
+    - "Salesforce Admin"
+    - "SAP "
+  seniority_boost:
+    # Not required, but bumps relevance if present
+    - "Senior"
+    - "Staff"
+    - "Principal"
+    - "Lead"
+    - "Tech Lead"
+    - "Head"
+
+# -- Tracked companies --
+# Each company is scanned via Playwright (Level 1). The careers_url is the
+# direct link to its job listings. Some companies also expose a Greenhouse
+# JSON API — set `api:` for Level 2 fast scanning.
+tracked_companies:
+  # ===== EDIT THIS LIST for the companies you actually care about =====
+
+  # --- AI labs ---
+  - name: Anthropic
+    careers_url: https://www.anthropic.com/careers
+    enabled: true
+  - name: OpenAI
+    careers_url: https://openai.com/careers/search
+    enabled: true
+  - name: Cohere
+    careers_url: https://cohere.com/careers
+    enabled: true
+
+  # --- Big tech / platforms ---
+  - name: Stripe
+    careers_url: https://stripe.com/jobs/search
+    enabled: true
+  - name: Vercel
+    careers_url: https://vercel.com/careers
+    enabled: true
+  - name: Cloudflare
+    careers_url: https://www.cloudflare.com/careers/jobs/
+    enabled: true
+  - name: Datadog
+    careers_url: https://careers.datadoghq.com/all-jobs/
+    enabled: true
+  - name: Notion
+    careers_url: https://www.notion.so/careers
+    enabled: true
+
+  # --- Greenhouse-hosted (API available) ---
+  - name: Discord
+    careers_url: https://discord.com/jobs
+    api: https://boards-api.greenhouse.io/v1/boards/discord/jobs
+    enabled: true
+  - name: GitHub
+    careers_url: https://github.careers/careers-home
+    api: https://boards-api.greenhouse.io/v1/boards/github/jobs
+    enabled: true
+
+  # --- Ashby-hosted ---
+  - name: Linear
+    careers_url: https://jobs.ashbyhq.com/linear
+    enabled: true
+  - name: Posthog
+    careers_url: https://jobs.ashbyhq.com/posthog
+    enabled: true
+
+  # --- Lever-hosted ---
+  - name: Brex
+    careers_url: https://jobs.lever.co/brex
+    enabled: false   # disabled by default, enable if relevant
+  - name: Mux
+    careers_url: https://jobs.lever.co/mux
+    enabled: false
+
+# -- Search queries --
+# Each query triggers a WebSearch. Use site: filters per portal.
+# These find offers at companies NOT in tracked_companies.
+search_queries:
+  - name: Ashby — Senior Backend (remote)
+    query: 'site:jobs.ashbyhq.com "Senior Backend Engineer" remote'
+    enabled: true
+
+  - name: Ashby — Platform Engineer
+    query: 'site:jobs.ashbyhq.com "Platform Engineer" remote'
+    enabled: true
+
+  - name: Greenhouse — SRE
+    query: 'site:boards.greenhouse.io "Site Reliability Engineer" remote'
+    enabled: true
+
+  - name: Greenhouse — Senior Backend
+    query: 'site:boards.greenhouse.io "Senior Backend" OR "Staff Backend" remote'
+    enabled: true
+
+  - name: Lever — Distributed Systems
+    query: 'site:jobs.lever.co "Distributed Systems" OR "Microservices" remote'
+    enabled: true
+
+  - name: Workable — Backend
+    query: 'site:apply.workable.com "Backend Engineer" remote'
+    enabled: false
+
+  - name: Wellfound — Backend
+    query: 'site:wellfound.com "Backend Engineer" remote senior'
+    enabled: false
+
+  # Add more queries as you discover useful niches.
